@@ -1,0 +1,194 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f7fa;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Cards */
+
+.welcome-card,
+.form-card,
+.confirmation-card {
+  width: 500px;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px lightgray;
+  text-align: center;
+}
+
+/* Headings */
+
+h1 {
+  color: #0a4b8f;
+  margin-bottom: 15px;
+}
+
+h2 {
+  color: #444;
+  margin-bottom: 20px;
+}
+
+h3 {
+  color: #444;
+  margin-bottom: 15px;
+}
+
+/* Paragraph */
+
+p {
+  color: gray;
+  margin-bottom: 15px;
+}
+
+/* Form Controls */
+
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  margin-bottom: 5px;
+  border: 1px solid lightgray;
+  border-radius: 5px;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: #0a4b8f;
+}
+
+/* Validation */
+
+form span {
+  display: block;
+  text-align: left;
+  color: red;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.api-error {
+  display: block;
+  text-align: center;
+  color: red;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+/* Buttons */
+
+.start-btn {
+  width: 100%;
+  background: #0a4b8f;
+  color: white;
+  border: none;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 17px;
+  transition: background 0.3s ease;
+}
+
+.start-btn:hover {
+  background: #08386a;
+}
+
+.start-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Confirmation Screen */
+
+.confirmation-card hr {
+  margin: 20px 0;
+}
+
+.token-title {
+  font-size: 18px;
+  color: gray;
+  margin-top: 10px;
+}
+
+.token-number {
+  font-size: 52px;
+  color: #0a4b8f;
+  margin: 20px 0;
+  font-weight: bold;
+}
+
+.confirmation-card p {
+  color: black;
+  text-align: left;
+  margin-bottom: 12px;
+}
+
+.return-text {
+  text-align: center !important;
+  color: gray !important;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+  .welcome-card,
+  .form-card,
+  .confirmation-card {
+    width: 95%;
+    padding: 25px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  .token-number {
+    font-size: 42px;
+  }
+}
+
+/* Print */
+
+@media print {
+
+  .start-btn,
+  .return-text {
+    display: none;
+  }
+
+  body {
+    background: white;
+  }
+
+  .confirmation-card {
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+}
+
+

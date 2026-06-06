@@ -1,0 +1,22 @@
+# Python
+backend/venv/
+backend/__pycache__/
+*.pyc
+
+# SQLite database
+backend/patients.db
+
+# Node.js
+frontend/node_modules/
+
+# Vite build
+frontend/dist/
+
+# VS Code
+.vscode/
+
+# Windows
+Thumbs.db
+
+# macOS
+.DS_Store
