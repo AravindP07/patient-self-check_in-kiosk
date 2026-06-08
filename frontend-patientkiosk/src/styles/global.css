@@ -454,19 +454,26 @@ body {
 
 @media print {
 
-    .start-btn,
-    .return-text {
+    body * {
+        visibility: hidden;
+    }
 
-        display: none;
-
+    .confirmation-card,
+    .confirmation-card * {
+        visibility: visible;
     }
 
     .confirmation-card {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
 
-        box-shadow: none;
-
-        border: 1px solid #dbe2ea;
-
+    .wait-message,
+    .return-text,
+    .start-btn {
+        display: none !important;
     }
 
 }
