@@ -11,8 +11,8 @@ function App() {
   return (
     <>
       {screen === "welcome" && (
-        <Welcome startCheckIn={() => setScreen("form")} />
-      )}
+  <Welcome onStart={() => setScreen("form")} />
+)}
 
       {screen === "form" && (
         <PatientForm

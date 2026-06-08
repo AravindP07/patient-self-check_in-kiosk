@@ -3,8 +3,8 @@ from database import Base
 
 
 class Patient(Base):
-    __tablename__ = "patients"
 
+    __tablename__ = "patients"
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String, nullable=False)
     age = Column(Integer, nullable=False)
@@ -12,5 +12,7 @@ class Patient(Base):
     mobile = Column(String, nullable=False)
     address = Column(String)
     department = Column(String, nullable=False)
+    doctor = Column(String, nullable=False)
     token = Column(String, unique=True)
     created_at = Column(DateTime)
+

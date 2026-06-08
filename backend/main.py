@@ -31,9 +31,11 @@ def get_db():
     finally:
         db.close()
 
-
 # Register patient
-@app.post("/api/patients")
+@app.post(
+    "/api/patients",
+    response_model=schemas.PatientResponse
+)
 def register_patient(
     patient: schemas.PatientCreate,
     db: Session = Depends(get_db)
@@ -42,7 +44,10 @@ def register_patient(
 
 
 # Get all patients or search
-@app.get("/api/patients")
+@app.get(
+    "/api/patients",
+    response_model=list[schemas.PatientResponse]
+)
 def get_patients(
     search: str = None,
     db: Session = Depends(get_db)
@@ -55,9 +60,13 @@ def get_patients(
 
 
 # Get patient by ID
-@app.get("/api/patients/{patient_id}")
+@app.get(
+    "/api/patients/{patient_id}",
+    response_model=schemas.PatientResponse
+)
 def get_patient(
     patient_id: int,
     db: Session = Depends(get_db)
 ):
     return crud.get_patient_by_id(db, patient_id)
+

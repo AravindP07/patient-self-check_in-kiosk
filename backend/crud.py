@@ -1,16 +1,36 @@
 from datetime import datetime
-
 from models import Patient
 
 
-def generate_token(db):
+def generate_token(db, department):
+
     total_patients = db.query(Patient).count()
-    return f"T{total_patients + 1:03}"
+
+    prefixes = {
+        "General Medicine": "GM",
+        "Cardiology": "CARD",
+        "Orthopedics": "ORTH",
+        "Dermatology": "DERM",
+        "Pediatrics": "PED",
+        "Neurology": "NEU",
+        "ENT": "ENT",
+        "Ophthalmology": "OPH"
+    }
+
+    prefix = prefixes.get(
+        department,
+        "GEN"
+    )
+
+    return f"{prefix}-{total_patients + 1:03}"
 
 
 def create_patient(db, patient_data):
 
-    token = generate_token(db)
+    token = generate_token(
+        db,
+        patient_data.department
+    )
 
     new_patient = Patient(
         name=patient_data.name,
@@ -19,6 +39,7 @@ def create_patient(db, patient_data):
         mobile=patient_data.mobile,
         address=patient_data.address,
         department=patient_data.department,
+        doctor=patient_data.doctor,
         token=token,
         created_at=datetime.now()
     )
